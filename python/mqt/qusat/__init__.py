@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import sys
-from importlib.metadata import version
 
 # On Windows, add MQT Core's DLL directory to the search path.
 if sys.platform == "win32":  # ruff: ignore[non-empty-init-module]
@@ -37,6 +36,4 @@ if sys.platform == "win32":  # ruff: ignore[non-empty-init-module]
 
 from .pyqusat import check_equivalence, generate_dimacs
 
-__version__ = version("mqt-qusat")
-
-__all__ = ["__version__", "check_equivalence", "generate_dimacs"]
+__all__ = ["check_equivalence", "generate_dimacs"]
