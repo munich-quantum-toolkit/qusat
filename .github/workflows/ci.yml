@@ -18,6 +18,9 @@ jobs:
   change-detection:
     name: 🔍 Change
     uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-change-detection.yml@ffe0f2765a034310f50e3e17715e744daf9789b1 # v3.0.0
+    with:
+      additional-docs-files: >-
+        [".github/SUPPORT.md"]
     permissions:
       pull-requests: read
 
@@ -118,7 +121,6 @@ jobs:
       install-pkgs: "nanobind==3.1.0"
       setup-python: true
       setup-z3: true
-      cpp-linter-extra-args: "-std=c++20"
     permissions:
       contents: read
       pull-requests: write # Needed to post review comments
@@ -153,10 +155,10 @@ jobs:
     if: fromJSON(needs.change-detection.outputs.run-python-linter)
     uses: munich-quantum-toolkit/workflows/.github/workflows/reusable-python-linter.yml@ffe0f2765a034310f50e3e17715e744daf9789b1 # v3.0.0
     with:
-      setup-z3: true
       check-stubs: true
       enable-ty: true
       enable-mypy: false
+      setup-z3: true
     secrets:
       APP_ID: ${{ secrets.APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}

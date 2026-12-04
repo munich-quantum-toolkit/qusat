@@ -53,12 +53,19 @@ FetchContent_Declare(
   EXCLUDE_FROM_ALL FIND_PACKAGE_ARGS ${MQT_CORE_MINIMUM_VERSION})
 list(APPEND FETCH_PACKAGES mqt-core)
 
+# cmake-format: off
 # renovate: datasource=github-releases depName=nlohmann/json
 set(JSON_TAG v3.12.0)
 string(REGEX REPLACE "^v" "" JSON_VERSION "${JSON_TAG}")
-set(JSON_URL https://github.com/nlohmann/json/releases/download/${JSON_TAG}/json.tar.xz)
-FetchContent_Declare(nlohmann_json URL ${JSON_URL} SYSTEM FIND_PACKAGE_ARGS ${JSON_VERSION})
+FetchContent_Declare(
+  nlohmann_json
+  URL https://github.com/nlohmann/json/releases/download/${JSON_TAG}/json.tar.xz
+      FIND_PACKAGE_ARGS ${JSON_VERSION})
+set(JSON_SystemInclude
+    ON
+    CACHE INTERNAL "Treat JSON headers as system headers")
 list(APPEND FETCH_PACKAGES nlohmann_json)
+# cmake-format: on
 
 if(BUILD_MQT_QUSAT_TESTS)
   set(gtest_force_shared_crt
