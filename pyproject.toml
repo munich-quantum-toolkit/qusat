@@ -4,12 +4,14 @@ requires = [
   "mqt-core~=3.12.0",
   "nanobind~=3.1.0",
   "scikit-build-core>=1.1",
-  "vcs-versioning>=2.3",
 ]
 
 
 [project]
 name = "mqt-qusat"
+version = "1.5.1.dev0"
+import-names = [ "mqt.qusat" ]
+import-namespaces = [ "mqt" ]
 description = "MQT QuSAT - A Tool for Utilizing SAT in Quantum Computing"
 readme = "README.md"
 keywords = [ "design-automation", "MQT", "quantum-computing", "satisfiability" ]
@@ -37,7 +39,6 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Quantum Computing",
   "Typing :: Typed",
 ]
-dynamic = [ "import-names", "import-namespaces", "version" ]
 dependencies = [
   "mqt-core~=3.12.0",
   "nanobind-backend>=1",
@@ -65,7 +66,7 @@ Research = "https://www.cda.cit.tum.de/research/quantum"
 dev = [
   { include-group = "build" },
   { include-group = "test" },
-  "nox>=2025.11.12",
+  "mqt-nox~=1.0.2",
 ]
 test = [
   "numpy>=2.1; python_version>='3.13'",
@@ -73,7 +74,6 @@ test = [
   "numpy>=2.5.2; python_version>='3.15'",
   "pytest>=9.0.1",
   "pytest-cov>=7.1",
-  "pytest-sugar>=1.1.1",
   "pytest-xdist>=3.8",
   "qiskit[qasm3-import]>=2.1,<3",
 ]
@@ -92,7 +92,6 @@ build = [
   "mqt-core~=3.12.0",
   "nanobind~=3.1.0",
   "scikit-build-core>=1.1",
-  "vcs-versioning>=2.3",
 ]
 
 
@@ -123,7 +122,6 @@ ENABLE_IPO = "ON"
 version = ">=1.10"
 
 [tool.scikit-build.sdist]
-include = [ "python/mqt/qusat/_version.py" ]
 exclude = [
   "**/.github",
   "**/doc",
@@ -159,7 +157,7 @@ wheel.py-api = "cp315t"
 required-version = ">=0.13.4"
 cache-keys = [
   { file = "pyproject.toml" },
-  { git = { commit = true, tags = true } },
+  { git = { commit = true } },
   { file = "bindings/**/*.cpp" },
 ]
 
@@ -294,7 +292,6 @@ PC170 = "We do not use rST files anymore"
 
 
 [tool.check-sdist]
-sdist-only = [ "python/mqt/qusat/_version.py" ]
 git-only = [
   "docs/*",
   "extern/*",
@@ -354,8 +351,6 @@ strict = true
 testpaths = [ "test/python" ]
 
 
-[tool.coverage]
-
 [tool.coverage.run]
 source = [ "mqt.qusat" ]
 parallel = true
@@ -365,6 +360,7 @@ disable_warnings = [
 core = "sysmon"
 
 [tool.coverage.report]
+precision = 1
 exclude_also = [
   "@overload",                 # Overloads are only for static typing
   '\.\.\.',
@@ -373,11 +369,5 @@ exclude_also = [
   "raise AssertionError",
   "raise NotImplementedError"
 ]
-
-
-[[tool.dynamic-metadata]]
-provider = "vcs_versioning"
-
-
-[tool.vcs-versioning]
-write_to = "python/mqt/qusat/_version.py"
+skip_empty = true
+show_missing = true
