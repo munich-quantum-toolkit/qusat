@@ -218,7 +218,7 @@ docstring-code-format = true
 [tool.ruff.lint.per-file-ignores]
 "test/python/**" = [
   "PLC2701", # allow private name imports in tests
-  "T20"     # allow print statements in tests
+  "T20",     # allow print statements in tests
 ]
 "docs/**" = [ "T20" ]
 "noxfile.py" = [ "T20", "TID251" ]
@@ -317,7 +317,7 @@ separate_root_table = "\n\n"
 extend-ignore-re = [
   '"id": ".*",',
   "(?Rm)^.*(#|//)\\s*spellchecker:disable-line$",                      # ignore line
-  "(?s)(#|//)\\s*spellchecker:off.*?\\n\\s*(#|//)\\s*spellchecker:on" # ignore block
+  "(?s)(#|//)\\s*spellchecker:off.*?\\n\\s*(#|//)\\s*spellchecker:on", # ignore block
 ]
 
 [tool.typos.default.extend-words]
@@ -367,7 +367,7 @@ exclude_also = [
   "def __dir__()",             # Ignore __dir__ method that exists mainly for better IDE support
   "if TYPE_CHECKING:",
   "raise AssertionError",
-  "raise NotImplementedError"
+  "raise NotImplementedError",
 ]
 skip_empty = true
 show_missing = true
