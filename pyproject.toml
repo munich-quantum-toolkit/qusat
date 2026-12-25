@@ -66,7 +66,7 @@ Research = "https://www.cda.cit.tum.de/research/quantum"
 dev = [
   { include-group = "build" },
   { include-group = "test" },
-  "mqt-nox~=1.0.2",
+  "mqt-nox~=1.1.0",
 ]
 test = [
   "numpy>=2.1; python_version>='3.13'",
@@ -169,7 +169,8 @@ mqt-qusat = { workspace = true }
 build = "cp3*"
 skip = [ "*-musllinux_*", "cp314t-*" ]
 archs = "auto64"
-build-frontend = "uv"
+build-frontend = { name = "uv", args = [ "--no-build-isolation-package", "mqt-qusat" ] }
+before-build = 'uv pip install --project "{package}" --group build'
 test-command = "pytest {project}/test/python"
 test-groups = [ "test" ]
 
@@ -187,7 +188,8 @@ repair-wheel-command = [
 [tool.cibuildwheel.macos]
 environment = { MACOSX_DEPLOYMENT_TARGET = "13.3" }
 repair-wheel-command = """\
-  delocate-wheel --require-archs {delocate_archs} -w {dest_dir} -v {wheel} --ignore-missing-dependencies\
+  delocate-wheel --require-archs {delocate_archs} -w {dest_dir} -v {wheel} --exclude libmqt-core- \
+  --ignore-missing-dependencies\
   """
 
 [tool.cibuildwheel.windows]
